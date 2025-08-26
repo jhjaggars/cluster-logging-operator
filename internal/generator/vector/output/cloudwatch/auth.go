@@ -11,7 +11,6 @@ type Auth struct {
 	Profile         OptionalPair
 	AssumeRole      OptionalPair
 	ExternalID      OptionalPair
-	SessionName     OptionalPair
 }
 
 func NewAuth() Auth {
@@ -22,7 +21,6 @@ func NewAuth() Auth {
 		Profile:         NewOptionalPair("auth.profile", nil),
 		AssumeRole:      NewOptionalPair("auth.assume_role", nil),
 		ExternalID:      NewOptionalPair("auth.external_id", nil),
-		SessionName:     NewOptionalPair("auth.session_name", nil),
 	}
 }
 
@@ -38,6 +36,5 @@ func (a Auth) Template() string {
 {{.Profile}}
 {{.AssumeRole}}
 {{.ExternalID}}
-{{.SessionName}}
 {{- end}}`
 }
